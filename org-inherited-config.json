@@ -37,7 +37,7 @@
     "meta:no-changelog"
   ],
   "prHeader": "## Linked issues\n\nN/A. Automated dependency update opened by Renovate.\n\n## Maintenance summary\n\nAutomated update of the dependency or dependencies listed below.\n\n## Impact assessment\n\nPatch, minor, digest and pin updates merge automatically once the required checks pass. Major and 0.x updates stay open for a human to review.\n\n## Test scope\n\nCovered by this repository's CI checks on this pull request.\n\n## Changelog\n\nNo changelog entry needed: automated dependency update, labelled `meta:no-changelog`.\n\n",
-  "platformAutomerge": false,
+  "platformAutomerge": true,
   "packageRules": [
     {
       "description": "Allow GHCR and Google Artifact Registry image updates without release timestamps; keep the cooldown when a timestamp is available.",

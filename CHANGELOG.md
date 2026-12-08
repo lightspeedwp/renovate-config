@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Set `platformAutomerge: true` so Renovate uses the platform's native automerge (which still requires every branch-protection requirement, including review, to be satisfied) instead of relying on Renovate's own merge. Auto-merge policy (`automerge` for minor/patch non-0.x + digest/pin/lockfile) and `meta:no-changelog` are unchanged.
+
 ### Fixed
 
 - Renovate now checks repositories daily (`* 0-3 * * *`, four-hour window) instead of only before 07:00 Monday. A weekly window left digest updates with an elapsed three-day cooldown still showing a pending `renovate/stability-days` check until the next Monday, which blocked automerge. Mend's Community job queue checks active repositories roughly every four hours, so the window must be at least that wide.

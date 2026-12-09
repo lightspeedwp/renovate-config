@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Track the Spec Kit version (`speckit_version` in `.specify/init-options.json`) against
+  `github/spec-kit` releases in every repository that has one. These pull requests open as
+  drafts and never automerge, because a version bump alone does not refresh the `.specify/`
+  templates and skills; the PR body says to run `specify integration upgrade` on the branch first.
+
 ### Changed
 
 - Set `platformAutomerge: true` so Renovate uses the platform's native automerge (which still requires every branch-protection requirement, including review, to be satisfied) instead of relying on Renovate's own merge. Auto-merge policy (`automerge` for minor/patch non-0.x + digest/pin/lockfile) and `meta:no-changelog` are unchanged.

@@ -38,6 +38,21 @@
   ],
   "prHeader": "## Linked issues\n\nN/A. Automated dependency update opened by Renovate.\n\n## Maintenance summary\n\nAutomated update of the dependency or dependencies listed below.\n\n## Impact assessment\n\nPatch, minor, digest and pin updates merge automatically once the required checks pass. Major and 0.x updates stay open for a human to review.\n\n## Test scope\n\nCovered by this repository's CI checks on this pull request.\n\n## Changelog\n\nNo changelog entry needed: automated dependency update, labelled `meta:no-changelog`.\n\n",
   "platformAutomerge": true,
+  "customManagers": [
+    {
+      "description": "Spec Kit version recorded by `specify init` in .specify/init-options.json, tracked against github/spec-kit releases (tags carry a v prefix).",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)\\.specify/init-options\\.json$/"
+      ],
+      "matchStrings": [
+        "\"speckit_version\"\\s*:\\s*\"(?<currentValue>[0-9][^\"]*)\""
+      ],
+      "depNameTemplate": "github/spec-kit",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v?(?<version>.+)$"
+    }
+  ],
   "packageRules": [
     {
       "description": "Allow GHCR and Google Artifact Registry image updates without release timestamps; keep the cooldown when a timestamp is available.",
@@ -89,6 +104,17 @@
         "us-central1-docker.pkg.dev/keephq/keep/**"
       ],
       "enabled": false
+    },
+    {
+      "description": "Spec Kit: a bumped speckit_version alone does not refresh .specify templates, scripts or agent skills, so these PRs never automerge. draftPR keeps lightspeedwp/dependency-merge-controller from merging them (it refuses drafts). Whoever takes the PR runs the upgrade on its branch, then marks it ready.",
+      "matchDepNames": [
+        "github/spec-kit"
+      ],
+      "automerge": false,
+      "draftPR": true,
+      "prBodyNotes": [
+        "**Spec Kit upgrade, manual step required.** On this branch, with the matching `specify` CLI installed, run `specify integration upgrade <integration>` (the `integration` value in `.specify/init-options.json`, for example `claude`), then `specify extension update` if extensions are installed. Review and commit the refreshed `.specify/` and skill files, then mark this PR ready for review. See https://github.github.io/spec-kit/upgrade.html"
+      ]
     },
     {
       "description": "One pull request for all non-major GitHub Actions updates.",

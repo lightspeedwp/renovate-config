@@ -9,13 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Every Renovate update automerges once all status checks are green, majors and 0.x included.
+- Every Renovate update automerges once all status checks are green, majors and 0.x included,
+  through `packageRules`; replaces the earlier top-level `automerge: true` and the interim
+  minor/patch-only policy.
+- `lightspeed-hosting-infra` is no longer excluded from automerge (the `matchRepositories`
+  exclusion rule is removed).
+- Clarify how repositories can override inherited automerge package rules.
 - `platformAutomerge` is off again (it was switched on in #10): GitHub native auto-merge merges a
   PR on a repository without required checks before CI runs, which defeats the green-checks
   condition.
 
 ### Added
 
+- Organisation-wide inherited Renovate config: no onboarding PR and config file optional.
 - Track the Spec Kit version (`speckit_version` in `.specify/init-options.json`) against
   `github/spec-kit` releases in every repository that has one. These are the one exception to
   automerge: the PR body says to run `specify integration upgrade` on the branch before merging,
@@ -36,17 +42,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Allow GHCR and Google Artifact Registry image updates without release timestamps while keeping the three-day cooldown for releases with timestamps.
 
 - Semantic commit titles (`chore(deps):`), weekly schedule (before 07:00 Monday, Africa/Johannesburg), 3-day `minimumReleaseAge`, `prConcurrentLimit` 5, and one grouped pull request for non-major GitHub Actions updates.
-
-### Changed
-
-- Automerge only non-major updates: minor and patch (not 0.x) plus digest, pin and lock-file
-  maintenance, through `packageRules` as the Renovate docs recommend. Major updates and 0.x versions
-  stay open for a human. Replaces the top-level `automerge: true`.
-- Stop excluding `lightspeed-hosting-infra` from automerge: it is now merged by Renovate once its
-  status checks pass, like every other repository. Removes the `matchRepositories` exclusion rule.
-- Clarify how repositories can override inherited automerge package rules.
-
-### Added
-
-- Organisation-wide inherited Renovate config: no onboarding PR, config file optional, and every
-  update automerged by Renovate once status checks pass (`platformAutomerge` off).

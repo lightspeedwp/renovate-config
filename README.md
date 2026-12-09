@@ -32,7 +32,7 @@ rule in its `renovate.json`:
 | Update | Behaviour |
 | --- | --- |
 | Every update: major, minor, patch, 0.x, digest, pin, lock-file maintenance | Merged by Renovate once all status checks pass |
-| Spec Kit (`speckit_version` in `.specify/init-options.json`) | Same, and the PR body says to run `specify integration upgrade` afterwards, because the version bump alone does not refresh `.specify/` |
+| Spec Kit (`speckit_version` in `.specify/init-options.json`) | Left open: run `specify integration upgrade` on the branch, then merge, because the version bump alone does not refresh `.specify/` |
 
 Repositories without a `renovate.json` are processed without an onboarding PR
 (`onboarding: false`, `requireConfig: "optional"`).

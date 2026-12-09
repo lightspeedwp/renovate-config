@@ -10,10 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Every Renovate update automerges once all status checks are green, majors and 0.x included,
-  through `packageRules`; replaces the earlier top-level `automerge: true` and the interim
-  minor/patch-only policy.
-- `lightspeed-hosting-infra` is no longer excluded from automerge (the `matchRepositories`
-  exclusion rule is removed).
+  through `packageRules`, in every repository including `lightspeed-hosting-infra`. Exceptions:
+  Spec Kit bumps (below) and the disabled Keep digests in `lightspeed-hosting-infra`.
 - Clarify how repositories can override inherited automerge package rules.
 - `platformAutomerge` is off again (it was switched on in #10): GitHub native auto-merge merges a
   PR on a repository without required checks before CI runs, which defeats the green-checks
@@ -41,4 +39,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Disable updates to the Keep UI/API digests in `lightspeed-hosting-infra`: they are release-coupled and checked against `keep/versions.env`.
 - Allow GHCR and Google Artifact Registry image updates without release timestamps while keeping the three-day cooldown for releases with timestamps.
 
-- Semantic commit titles (`chore(deps):`), weekly schedule (before 07:00 Monday, Africa/Johannesburg), 3-day `minimumReleaseAge`, `prConcurrentLimit` 5, and one grouped pull request for non-major GitHub Actions updates.
+- Semantic commit titles (`chore(deps):`), Africa/Johannesburg timezone, 3-day `minimumReleaseAge`, `prConcurrentLimit` 5, and one grouped pull request for non-major GitHub Actions updates.

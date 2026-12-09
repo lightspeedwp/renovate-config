@@ -36,8 +36,23 @@
     "dependencies",
     "meta:no-changelog"
   ],
-  "prHeader": "## Linked issues\n\nN/A. Automated dependency update opened by Renovate.\n\n## Maintenance summary\n\nAutomated update of the dependency or dependencies listed below.\n\n## Impact assessment\n\nPatch, minor, digest and pin updates merge automatically once the required checks pass. Major and 0.x updates stay open for a human to review.\n\n## Test scope\n\nCovered by this repository's CI checks on this pull request.\n\n## Changelog\n\nNo changelog entry needed: automated dependency update, labelled `meta:no-changelog`.\n\n",
-  "platformAutomerge": true,
+  "prHeader": "## Linked issues\n\nN/A. Automated dependency update opened by Renovate.\n\n## Maintenance summary\n\nAutomated update of the dependency or dependencies listed below.\n\n## Impact assessment\n\nUnless this repository's own config says otherwise, every update, majors and 0.x included, is merged automatically by Renovate once all status checks are green. A failing or pending check keeps it open. Spec Kit updates wait for a manual upgrade step.\n\n## Test scope\n\nCovered by this repository's CI checks on this pull request.\n\n## Changelog\n\nNo changelog entry needed: automated dependency update, labelled `meta:no-changelog`.\n\n",
+  "platformAutomerge": false,
+  "customManagers": [
+    {
+      "description": "Spec Kit version recorded by `specify init` in .specify/init-options.json, tracked against github/spec-kit releases (tags carry a v prefix).",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)\\.specify/init-options\\.json$/"
+      ],
+      "matchStrings": [
+        "\"speckit_version\"\\s*:\\s*\"(?<currentValue>[0-9][^\"]*)\""
+      ],
+      "depNameTemplate": "github/spec-kit",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v?(?<version>.+)$"
+    }
+  ],
   "packageRules": [
     {
       "description": "Allow GHCR and Google Artifact Registry image updates without release timestamps; keep the cooldown when a timestamp is available.",
@@ -62,21 +77,18 @@
       "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
     {
-      "description": "Minor and patch updates automerge once checks pass; 0.x releases and majors stay for a human.",
+      "description": "Every update automerges once all status checks are green: majors and 0.x included (owner decision 2026-12-09). Renovate merges on a later run after the checks pass; platformAutomerge stays off so a repository without required checks is not merged before CI runs.",
       "matchUpdateTypes": [
+        "major",
         "minor",
-        "patch"
-      ],
-      "matchCurrentVersion": "!/^v?0(\\.|$)/",
-      "automerge": true
-    },
-    {
-      "description": "Digest, pin and lock-file maintenance updates keep the same version, so they automerge once checks pass.",
-      "matchUpdateTypes": [
+        "patch",
         "digest",
         "pin",
         "pinDigest",
-        "lockFileMaintenance"
+        "lockFileMaintenance",
+        "rollback",
+        "bump",
+        "replacement"
       ],
       "automerge": true
     },
@@ -89,6 +101,16 @@
         "us-central1-docker.pkg.dev/keephq/keep/**"
       ],
       "enabled": false
+    },
+    {
+      "description": "Spec Kit is the one exception to automerge: merging a speckit_version bump alone changes the stamp but leaves the .specify templates, scripts and agent skills at the old version. The PR stays open until someone runs the upgrade on its branch.",
+      "matchDepNames": [
+        "github/spec-kit"
+      ],
+      "automerge": false,
+      "prBodyNotes": [
+        "**Spec Kit upgrade, manual step required before merge.** On this branch, with the matching `specify` CLI, run `specify integration upgrade <integration>` (the `integration` value in `.specify/init-options.json`, for example `claude`) and `specify extension update`, commit the refreshed `.specify/` and skill files, then merge. See https://github.github.io/spec-kit/upgrade.html"
+      ]
     },
     {
       "description": "One pull request for all non-major GitHub Actions updates.",

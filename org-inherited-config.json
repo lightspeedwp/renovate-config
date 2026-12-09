@@ -36,8 +36,8 @@
     "dependencies",
     "meta:no-changelog"
   ],
-  "prHeader": "## Linked issues\n\nN/A. Automated dependency update opened by Renovate.\n\n## Maintenance summary\n\nAutomated update of the dependency or dependencies listed below.\n\n## Impact assessment\n\nPatch, minor, digest and pin updates merge automatically once the required checks pass. Major and 0.x updates stay open for a human to review.\n\n## Test scope\n\nCovered by this repository's CI checks on this pull request.\n\n## Changelog\n\nNo changelog entry needed: automated dependency update, labelled `meta:no-changelog`.\n\n",
-  "platformAutomerge": true,
+  "prHeader": "## Linked issues\n\nN/A. Automated dependency update opened by Renovate.\n\n## Maintenance summary\n\nAutomated update of the dependency or dependencies listed below.\n\n## Impact assessment\n\nEvery update, majors and 0.x included, is merged automatically by Renovate once all of this repository's status checks are green. A failing or pending check keeps it open.\n\n## Test scope\n\nCovered by this repository's CI checks on this pull request.\n\n## Changelog\n\nNo changelog entry needed: automated dependency update, labelled `meta:no-changelog`.\n\n",
+  "platformAutomerge": false,
   "customManagers": [
     {
       "description": "Spec Kit version recorded by `specify init` in .specify/init-options.json, tracked against github/spec-kit releases (tags carry a v prefix).",
@@ -77,21 +77,18 @@
       "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
     {
-      "description": "Minor and patch updates automerge once checks pass; 0.x releases and majors stay for a human.",
+      "description": "Every update automerges once all status checks are green: majors and 0.x included (owner decision 2026-12-09). Renovate merges on a later run after the checks pass; platformAutomerge stays off so a repository without required checks is not merged before CI runs.",
       "matchUpdateTypes": [
+        "major",
         "minor",
-        "patch"
-      ],
-      "matchCurrentVersion": "!/^v?0(\\.|$)/",
-      "automerge": true
-    },
-    {
-      "description": "Digest, pin and lock-file maintenance updates keep the same version, so they automerge once checks pass.",
-      "matchUpdateTypes": [
+        "patch",
         "digest",
         "pin",
         "pinDigest",
-        "lockFileMaintenance"
+        "lockFileMaintenance",
+        "rollback",
+        "bump",
+        "replacement"
       ],
       "automerge": true
     },
@@ -106,14 +103,12 @@
       "enabled": false
     },
     {
-      "description": "Spec Kit: a bumped speckit_version alone does not refresh .specify templates, scripts or agent skills, so these PRs never automerge. draftPR keeps lightspeedwp/dependency-merge-controller from merging them (it refuses drafts). Whoever takes the PR runs the upgrade on its branch, then marks it ready.",
+      "description": "Spec Kit: a speckit_version bump automerges like every other update, but on its own it does not refresh the .specify templates, scripts or agent skills. The PR body says what to run afterwards.",
       "matchDepNames": [
         "github/spec-kit"
       ],
-      "automerge": false,
-      "draftPR": true,
       "prBodyNotes": [
-        "**Spec Kit upgrade, manual step required.** On this branch, with the matching `specify` CLI installed, run `specify integration upgrade <integration>` (the `integration` value in `.specify/init-options.json`, for example `claude`), then `specify extension update` if extensions are installed. Review and commit the refreshed `.specify/` and skill files, then mark this PR ready for review. See https://github.github.io/spec-kit/upgrade.html"
+        "**Spec Kit follow-up after this merges:** with the matching `specify` CLI, run `specify integration upgrade <integration>` (the `integration` value in `.specify/init-options.json`, for example `claude`) and `specify extension update`, then commit the refreshed `.specify/` and skill files. See https://github.github.io/spec-kit/upgrade.html"
       ]
     },
     {

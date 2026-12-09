@@ -31,9 +31,8 @@ rule in its `renovate.json`:
 
 | Update | Behaviour |
 | --- | --- |
-| Minor and patch (not 0.x) | Merged by Renovate once all status checks pass |
-| Digest, pin and lock-file maintenance | Merged by Renovate once all status checks pass |
-| Major updates and 0.x versions | Left open for a human to review and merge |
+| Every update: major, minor, patch, 0.x, digest, pin, lock-file maintenance | Merged by Renovate once all status checks pass |
+| Spec Kit (`speckit_version` in `.specify/init-options.json`) | Same, and the PR body says to run `specify integration upgrade` afterwards, because the version bump alone does not refresh `.specify/` |
 
 Repositories without a `renovate.json` are processed without an onboarding PR
 (`onboarding: false`, `requireConfig: "optional"`).
@@ -43,7 +42,8 @@ Repositories without a `renovate.json` are processed without an onboarding PR
 - The Mend Renovate app must be installed on the repository.
 - `platformAutomerge` is off: Renovate merges a PR itself, on a later run, once every status check
   is green. GitHub's native auto-merge is not used, because on a repository without required checks
-  it merges the moment the PR opens, before CI has run.
+  (every private repository on the Free plan) it merges the moment the PR opens, before CI has run.
+  It was switched on in #10 and back off on 2026-12-09 for this reason.
 - Branch protection with required status checks. Renovate automerges only when checks pass, so a
   repository with no checks gets no protection from a broken update.
 - If branch protection requires an approving review, install the

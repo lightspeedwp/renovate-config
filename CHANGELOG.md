@@ -7,12 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Every Renovate update automerges once all status checks are green, majors and 0.x included.
+- `platformAutomerge` is off again: GitHub native auto-merge merges a PR on a repository without
+  required checks before CI runs, which defeats the green-checks condition.
+
 ### Added
 
 - Track the Spec Kit version (`speckit_version` in `.specify/init-options.json`) against
-  `github/spec-kit` releases in every repository that has one. These pull requests open as
-  drafts and never automerge, because a version bump alone does not refresh the `.specify/`
-  templates and skills; the PR body says to run `specify integration upgrade` on the branch first.
+  `github/spec-kit` releases in every repository that has one. They automerge like every other
+  update; the PR body says to run `specify integration upgrade` afterwards, because the version
+  bump alone does not refresh the `.specify/` templates and skills.
 
 ### Changed
 

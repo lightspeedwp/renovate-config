@@ -9,8 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Bump the `validate` workflow's Renovate pin from 45.38.0 to 45.40.0; both versions accept the
+  current config, so this only keeps CI on the current schema.
 - Validate `org-inherited-config.json` against Renovate 45.38.0; the `validate` workflow pin
-  moves from 44.257.9 to the current release. Both versions accept the current config, so this
+  moves from 44.257.9 to 45.38.0. Both versions accept the current config, so this
   only keeps CI on the current schema.
 - Every Renovate update automerges once all status checks are green, majors and 0.x included,
   through `packageRules`, in every repository including `lightspeed-hosting-infra`. Exceptions:

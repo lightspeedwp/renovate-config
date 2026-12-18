@@ -126,6 +126,16 @@
       ],
       "groupName": "github-actions",
       "matchCurrentVersion": "!/^v?0(\\.|$)/"
+    },
+    {
+      "description": "Kept last so a later broad rule cannot re-enable it: wpackagist-theme/lsx has no Packagist metadata, so every lookup fails with 'no-result' on the repositories that require it. The LSX theme is pinned and updated by hand; stop the failing lookup org-wide instead of leaving a warning on every run.",
+      "matchDatasources": [
+        "packagist"
+      ],
+      "matchPackageNames": [
+        "wpackagist-theme/lsx"
+      ],
+      "enabled": false
     }
   ],
   "branchPrefixOld": "deps/"

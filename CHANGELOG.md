@@ -9,8 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Bump the `validate` workflow's Renovate pin from 45.38.0 to 45.40.0; both versions accept the
-  current config, so this only keeps CI on the current schema.
+- Bump the `validate` workflow's Renovate pin from 45.38.0 to 45.41.4, the version the Mend-hosted
+  app is running, so CI validates the config against the engine that applies it.
 - Validate `org-inherited-config.json` against Renovate 45.38.0; the `validate` workflow pin
   moves from 44.257.9 to 45.38.0. Both versions accept the current config, so this
   only keeps CI on the current schema.
@@ -32,6 +32,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Disable Renovate lookups of `wpackagist-theme/lsx` org-wide: the package has no Packagist
+  metadata, so every repository that requires it logged a `no-result` lookup failure. The theme is
+  pinned and updated by hand.
 - Renovate now checks repositories daily (`* 0-3 * * *`, four-hour window) instead of only before 07:00 Monday. A weekly window left digest updates with an elapsed three-day cooldown still showing a pending `renovate/stability-days` check until the next Monday, which blocked automerge. Mend's Community job queue checks active repositories roughly every four hours, so the window must be at least that wide.
 - Set `internalChecksFilter: "strict"` explicitly so Renovate does not create a branch or PR while its minimum-release-age check is pending. Updates with no release timestamp are held instead of being raised with a check that can never flip.
 - Allow Docker digest and pinDigest updates without a release timestamp. Unversioned image tags such as `postgres` have no version timestamp to age against; with the default `timestamp-required` they stayed pending indefinitely. Versioned tags still use the three-day cooldown when the registry provides a timestamp.

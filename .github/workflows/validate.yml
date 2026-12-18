@@ -22,4 +22,4 @@ jobs:
       - name: Validate org-inherited-config.json
         # Pinned on purpose; nothing updates this version automatically, so bump it when a new
         # Renovate release lands (see CHANGELOG.md).
-        run: npx --yes --package renovate@45.40.0 -- renovate-config-validator --strict org-inherited-config.json
+        run: npx --yes --package renovate@45.41.4 -- renovate-config-validator --strict org-inherited-config.json
